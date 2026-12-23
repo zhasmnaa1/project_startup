@@ -3,6 +3,7 @@ node_modules/
 .next/
 out/
 target/
+week-11/js/
 build/
 coverage/
 

@@ -52,6 +52,9 @@
     }
   ],
   "errors": [
-    { "code": 6000, "name": "AlreadyPaid", "msg": "Этот счёт уже оплачен!" }
+    { "code": 6000, "name": "AlreadyPaid", "msg": "Этот счёт уже оплачен!" },
+    { "code": 6001, "name": "InvalidOrderId", "msg": "Order ID должен содержать от 1 до 32 байт UTF-8." },
+    { "code": 6002, "name": "InvalidAmount", "msg": "Сумма счёта должна быть больше нуля." },
+    { "code": 6003, "name": "MerchantCannotPay", "msg": "Продавец не может оплатить собственный счёт." }
   ]
 }

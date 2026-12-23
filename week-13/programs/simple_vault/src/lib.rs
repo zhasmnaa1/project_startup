@@ -625,9 +625,9 @@ pub struct FundVault<'info> {
     )]
     pub vault_state: Account<'info, VaultState>,
     #[account(address = vault_state.token_mint_a)]
-    pub token_mint_a: InterfaceAccount<'info, Mint>,
+    pub token_mint_a: Box<InterfaceAccount<'info, Mint>>,
     #[account(address = vault_state.token_mint_b)]
-    pub token_mint_b: InterfaceAccount<'info, Mint>,
+    pub token_mint_b: Box<InterfaceAccount<'info, Mint>>,
     #[account(
         mut,
         address = vault_state.vault_token_a,
@@ -635,7 +635,7 @@ pub struct FundVault<'info> {
         token::authority = vault_state,
         token::token_program = token_program_a
     )]
-    pub vault_token_a: InterfaceAccount<'info, TokenAccount>,
+    pub vault_token_a: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(
         mut,
         address = vault_state.vault_token_b,
@@ -643,21 +643,21 @@ pub struct FundVault<'info> {
         token::authority = vault_state,
         token::token_program = token_program_b
     )]
-    pub vault_token_b: InterfaceAccount<'info, TokenAccount>,
+    pub vault_token_b: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(
         mut,
         token::mint = token_mint_a,
         token::authority = admin,
         token::token_program = token_program_a
     )]
-    pub admin_token_a: InterfaceAccount<'info, TokenAccount>,
+    pub admin_token_a: Box<InterfaceAccount<'info, TokenAccount>>,
     #[account(
         mut,
         token::mint = token_mint_b,
         token::authority = admin,
         token::token_program = token_program_b
     )]
-    pub admin_token_b: InterfaceAccount<'info, TokenAccount>,
+    pub admin_token_b: Box<InterfaceAccount<'info, TokenAccount>>,
     pub token_program_a: Interface<'info, TokenInterface>,
     pub token_program_b: Interface<'info, TokenInterface>,
 }

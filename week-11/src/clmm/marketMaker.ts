@@ -1,4 +1,4 @@
-import { CLMM_PROGRAM_ID, DEVNET_PROGRAM_ID, TickUtils, Raydium } from '@raydium-io/raydium-sdk-v2'
+import { DEVNET_PROGRAM_ID, Raydium, TickUtil } from '@raydium-io/raydium-sdk-v2'
 import { initSdk } from '../config'
 import cron from 'node-cron'
 import Decimal from 'decimal.js'
@@ -22,20 +22,22 @@ async function checkPosition() {
     console.log(`\nConcentrated pool: ${poolId}`)
     console.log(`\nclose deviation setting: ${closeDeviation}%, create deviation setting: ${createDeviation}%`)
     const currentPrice = new Decimal(data.poolInfo.price)
-    const allPosition = await raydium.clmm.getOwnerPositionInfo({ programId: CLMM_PROGRAM_ID })
+    const allPosition = await raydium.clmm.getOwnerPositionInfo({
+      programId: DEVNET_PROGRAM_ID.CLMM_PROGRAM_ID,
+    })
     const poolPositions = allPosition.filter((p) => p.poolId.toBase58() === poolId)
 
     poolPositions.forEach(async (position, idx) => {
-      const priceLower = TickUtils.getTickPrice({
-        poolInfo: data.poolInfo,
-        tick: position.tickLower,
-        baseIn: true,
-      }).price
-      const priceUpper = TickUtils.getTickPrice({
-        poolInfo: data.poolInfo,
-        tick: position.tickUpper,
-        baseIn: true,
-      }).price
+      const priceLower = TickUtil.tickToPrice(
+        position.tickLower,
+        data.poolInfo.mintA.decimals,
+        data.poolInfo.mintB.decimals,
+      )
+      const priceUpper = TickUtil.tickToPrice(
+        position.tickUpper,
+        data.poolInfo.mintA.decimals,
+        data.poolInfo.mintB.decimals,
+      )
 
       console.log(
         `\n===== position ${idx + 1} =====\n`,

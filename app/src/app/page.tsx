@@ -59,6 +59,15 @@ function describeError(error: unknown): string {
   if (/already in use|account already exists/i.test(message)) {
     return "Счёт с таким Order ID уже существует для этого продавца.";
   }
+  if (/InvalidOrderId|0x1771|6001/i.test(message)) {
+    return "Order ID должен содержать от 1 до 32 байт UTF-8.";
+  }
+  if (/InvalidAmount|0x1772|6002/i.test(message)) {
+    return "Сумма счёта должна быть больше нуля.";
+  }
+  if (/MerchantCannotPay|0x1773|6003/i.test(message)) {
+    return "Продавец не может оплатить собственный счёт.";
+  }
   if (/AlreadyPaid|already paid|0x1770|6000/i.test(message)) {
     return "Этот счёт уже оплачен.";
   }

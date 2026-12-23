@@ -1,6 +1,6 @@
 import {
   ApiV3PoolInfoConcentratedItem,
-  TickUtils,
+  TickUtil,
   PoolUtils,
   ClmmKeys,
   printSimulate,
@@ -41,17 +41,14 @@ export const createPositionFromLiquidity = async () => {
   const inputA = false
   const [startPrice, endPrice] = [poolInfo.price * 0.9, poolInfo.price * 1.1]
 
-  const { tick: lowerTick } = TickUtils.getPriceAndTick({
-    poolInfo,
-    price: new Decimal(startPrice),
-    baseIn: true,
-  })
-
-  const { tick: upperTick } = TickUtils.getPriceAndTick({
-    poolInfo,
-    price: new Decimal(endPrice),
-    baseIn: true,
-  })
+  const lowerTick = TickUtil.toTickIndex(
+    TickUtil.priceToTick(new Decimal(startPrice), poolInfo.mintA.decimals, poolInfo.mintB.decimals),
+    poolInfo.config.tickSpacing,
+  )
+  const upperTick = TickUtil.toTickIndex(
+    TickUtil.priceToTick(new Decimal(endPrice), poolInfo.mintA.decimals, poolInfo.mintB.decimals),
+    poolInfo.config.tickSpacing,
+  )
 
   const epochInfo = await raydium.fetchEpochInfo()
   const res = await PoolUtils.getLiquidityAmountOutFromAmountIn({

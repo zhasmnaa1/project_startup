@@ -89,10 +89,24 @@ npm run dev
 
 Откройте [http://localhost:3000](http://localhost:3000). Приложение использует `https://api.devnet.solana.com`. Для production-развёртывания программы требуется отдельная проверка конфигурации, бюджета комиссий и политики обновления программы.
 
+## Проверки программ
+
+Соберите обе Anchor-программы до запуска Rust-тестов: интеграционные тесты загружают их SBF-файлы в LiteSVM.
+
+```bash
+cargo build-sbf --manifest-path programs/liquidity_vault/Cargo.toml
+cargo build-sbf --manifest-path programs/solana_invoice_mvp/Cargo.toml
+cargo test --workspace
+```
+
+Для приложения выполните `cd app`, затем `npm ci`, `npm run lint` и `npm run build`.
+
 ## Структура репозитория
 
 ```text
-program/                 Anchor-программа и актуальный IDL
+programs/solana_invoice_mvp/  Собираемый Anchor-контракт платежей
+program/                      Исходник контракта и актуальный IDL
+programs/liquidity_vault/     Учебный Anchor-контракт хранилища
 app/                     Next.js App Router, TypeScript, Tailwind CSS
 docs/ARCHITECTURE.md     PDA-модель, хранение и инструкции
 SECURITY.md              Модель угроз и меры защиты

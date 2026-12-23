@@ -9,9 +9,14 @@ skip-lint = false
 [programs.localnet]
 liquidity_vault = "AD5xsqSGGMzqAeKBPJJz2uawR5pk5cVbpqeCodPDLdHp"
 
+solana_invoice_mvp = "Gu7xt63mKXHKhs5vrnkGo44E5fkGCDw2upWwjbtBeJSo"
+
+[programs.devnet]
+solana_invoice_mvp = "Gu7xt63mKXHKhs5vrnkGo44E5fkGCDw2upWwjbtBeJSo"
+
 [provider]
 cluster = "localnet"
-wallet = '~\.config/solana/id.json'
+wallet = "~/.config/solana/id.json"
 
 [scripts]
 test = "cargo test"

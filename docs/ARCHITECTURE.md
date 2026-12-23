@@ -40,6 +40,7 @@ seeds = [
 - `merchant` — подписант и плательщик rent за создание PDA.
 - `invoice` — новый аккаунт с seed `invoice`, ключом продавца и байтами Order ID.
 - `system_program` — системная программа для инициализации аккаунта.
+- Контракт отклоняет нулевую сумму и Order ID длиннее 32 байт UTF-8.
 - Контракт сохраняет ключ продавца, сумму, Order ID и начальный статус `is_paid = false`.
 - Повторное создание с тем же PDA невозможно: адрес уже занят.
 
@@ -48,7 +49,8 @@ seeds = [
 - `payer` — подписавший транзакцию покупатель.
 - `invoice` — изменяемый PDA; его seeds проверяются по продавцу и сохранённому Order ID.
 - `merchant` — получатель; Anchor `has_one = merchant` проверяет совпадение ключа с полем аккаунта.
-- Контракт требует `!invoice.is_paid`, переводит сохранённое количество lamports и устанавливает `is_paid = true`.
+- Контракт запрещает продавцу оплачивать собственный счёт и повторно оплачивать уже закрытый счёт.
+- После успешной проверки программа переводит сохранённое количество lamports и устанавливает `is_paid = true`.
 - Перевод выполняется CPI-вызовом `system_program::transfer` от `payer` к `merchant`.
 
 Изменение статуса и CPI выполняются в одной Solana-транзакции: если перевод завершается ошибкой, транзакция откатывается и счёт не помечается оплаченным.
@@ -59,3 +61,4 @@ seeds = [
 - `app/src/components/WalletContextProvider.tsx` — Phantom/Solflare и фиксированный Devnet RPC.
 - `app/src/idl/solana_invoice_mvp.json` — IDL для Anchor-клиента; копия исходного IDL из `program/idl.json`.
 - `app/src/lib/anchor.ts` — создание Anchor provider и экземпляра программы.
+- `programs/solana_invoice_mvp/` — Anchor crate, включающий исходник `program/lib.rs` в workspace.

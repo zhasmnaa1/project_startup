@@ -13,6 +13,12 @@ pub mod solana_invoice_mvp {
         amount_lamports: u64,
         order_id: String,
     ) -> Result<()> {
+        require!(amount_lamports > 0, ErrorCode::InvalidAmount);
+        require!(
+            !order_id.is_empty() && order_id.len() <= 32,
+            ErrorCode::InvalidOrderId
+        );
+
         let invoice = &mut ctx.accounts.invoice;
         invoice.merchant = ctx.accounts.merchant.key();
         invoice.amount = amount_lamports;
@@ -27,10 +33,14 @@ pub mod solana_invoice_mvp {
     pub fn pay_invoice(ctx: Context<PayInvoice>) -> Result<()> {
         let invoice = &mut ctx.accounts.invoice;
         require!(!invoice.is_paid, ErrorCode::AlreadyPaid);
+        require!(
+            ctx.accounts.payer.key() != invoice.merchant,
+            ErrorCode::MerchantCannotPay
+        );
 
         // Перевод SOL от покупателя продавцу
         let cpi_context = CpiContext::new(
-            ctx.accounts.system_program.to_account_info(),
+            system_program::ID,
             system_program::Transfer {
                 from: ctx.accounts.payer.to_account_info(),
                 to: ctx.accounts.merchant.to_account_info(),
@@ -73,7 +83,7 @@ pub struct PayInvoice<'info> {
     pub payer: Signer<'info>,
     /// CHECK: Адрес продавца проверяется через has_one = merchant
     #[account(mut)]
-    pub merchant: AccountInfo<'info>,
+    pub merchant: UncheckedAccount<'info>,
     pub system_program: Program<'info, System>,
 }
 
@@ -89,4 +99,10 @@ pub struct Invoice {
 pub enum ErrorCode {
     #[msg("Этот счёт уже оплачен!")]
     AlreadyPaid,
+    #[msg("Order ID должен содержать от 1 до 32 байт UTF-8.")]
+    InvalidOrderId,
+    #[msg("Сумма счёта должна быть больше нуля.")]
+    InvalidAmount,
+    #[msg("Продавец не может оплатить собственный счёт.")]
+    MerchantCannotPay,
 }

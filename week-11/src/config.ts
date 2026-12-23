@@ -10,7 +10,7 @@ export const owner: Keypair = Keypair.fromSecretKey(secretKey)
 
 export const connection = new Connection(clusterApiUrl('devnet'), 'confirmed')
 export const txVersion = TxVersion.V0
-const cluster = 'devnet' as 'mainnet' | 'devnet'
+export const cluster = 'devnet' as 'mainnet' | 'devnet'
 
 let raydium: Raydium | undefined
 export const initSdk = async (params?: { loadToken?: boolean }) => {
