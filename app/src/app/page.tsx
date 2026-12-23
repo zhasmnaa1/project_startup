@@ -111,7 +111,7 @@ export default function Home() {
     const info = await connection.getAccountInfo(pda, "confirmed");
     if (!info) throw new Error("Счёт не найден в Solana Devnet. Проверьте адрес PDA.");
     if (!info.owner.equals(PROGRAM_ID)) {
-      throw new Error("Этот адрес не принадлежит программе Solana Invoice Gateway.");
+      throw new Error("Этот адрес не принадлежит программе Solana Invoice Payments.");
     }
 
     const program = getInvoiceProgram(connection, wallet);
@@ -260,7 +260,7 @@ export default function Home() {
               <FileText size={22} />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight sm:text-xl">Solana Invoice Gateway</h1>
+              <h1 className="text-lg font-bold tracking-tight sm:text-xl">Solana Invoice Payments</h1>
               <p className="text-xs text-slate-400">Ончейн-инвойсы на Solana</p>
             </div>
           </div>
@@ -376,7 +376,7 @@ export default function Home() {
           )}
         </section>
         <footer className="mt-8 border-t border-slate-800 py-5 text-center text-xs text-slate-500">
-          Solana Invoice Gateway <span className="mx-2">·</span> Program{" "}
+          Solana Invoice Payments <span className="mx-2">·</span> Program{" "}
           <a className="text-slate-400 underline underline-offset-2" href={`https://explorer.solana.com/address/${PROGRAM_ID.toBase58()}?cluster=devnet`} target="_blank" rel="noreferrer">Devnet Explorer</a>
         </footer>
       </div>

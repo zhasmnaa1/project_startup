@@ -1,4 +1,4 @@
-# Архитектура Solana Invoice Gateway
+# Архитектура Solana Invoice Payments
 
 ## Общий поток
 

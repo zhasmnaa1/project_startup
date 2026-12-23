@@ -1,4 +1,4 @@
-# Devnet QA & Security Audit Report — Solana Invoice Gateway
+# Devnet QA & Security Audit Report — Solana Invoice Payments
 
 ## Тестовое окружение
 - **Сеть:** Solana Devnet

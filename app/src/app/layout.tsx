@@ -5,7 +5,7 @@ import WalletContextProvider from "@/components/WalletContextProvider";
 import "@solana/wallet-adapter-react-ui/styles.css";
 
 export const metadata: Metadata = {
-  title: "project_startup",
+  title: "Solana Invoice Payments",
   description: "Создавайте и оплачивайте инвойсы прямо в Solana Devnet.",
 };
 
