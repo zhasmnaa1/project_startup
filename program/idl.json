@@ -1,0 +1,57 @@
+{
+  "address": "Gu7xt63mKXHKhs5vrnkGo44E5fkGCDw2upWwjbtBeJSo",
+  "metadata": {
+    "name": "solana_invoice_mvp",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "createInvoice",
+      "discriminator": [154, 170, 31, 135, 134, 100, 156, 146],
+      "accounts": [
+        { "name": "invoice", "writable": true },
+        { "name": "merchant", "writable": true, "signer": true },
+        { "name": "systemProgram", "address": "11111111111111111111111111111111" }
+      ],
+      "args": [
+        { "name": "amountLamports", "type": "u64" },
+        { "name": "orderId", "type": "string" }
+      ]
+    },
+    {
+      "name": "payInvoice",
+      "discriminator": [104, 6, 62, 239, 197, 206, 208, 220],
+      "accounts": [
+        { "name": "invoice", "writable": true },
+        { "name": "payer", "writable": true, "signer": true },
+        { "name": "merchant", "writable": true },
+        { "name": "systemProgram", "address": "11111111111111111111111111111111" }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "invoice",
+      "discriminator": [51, 194, 250, 114, 6, 104, 18, 164]
+    }
+  ],
+  "types": [
+    {
+      "name": "invoice",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "merchant", "type": "pubkey" },
+          { "name": "amount", "type": "u64" },
+          { "name": "orderId", "type": "string" },
+          { "name": "isPaid", "type": "bool" }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "AlreadyPaid", "msg": "Этот счёт уже оплачен!" }
+  ]
+}

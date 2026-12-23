@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  background: #020617;
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(109 40 217 / 12%), transparent 32rem),
+    radial-gradient(ellipse at 95% 10%, rgb(16 185 129 / 9%), transparent 28rem),
+    #020617;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.wallet-adapter-button {
+  min-height: 44px !important;
+  border: 1px solid rgb(148 163 184 / 20%) !important;
+  border-radius: 0.75rem !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  font-size: 0.875rem !important;
+}
+
+.wallet-adapter-button:hover {
+  background: #1e293b !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: #0f172a !important;
+}
